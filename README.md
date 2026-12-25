@@ -8,3 +8,6 @@ Animated 1920x120 bottom strip for YouTube live streams: XM code, Exness code, N
 3. Place it at the bottom of the scene.
 
 To change links, codes or text, edit the `EDIT HERE` lines at the top of the file, then refresh the source in OBS.
+
+## Static version
+`nfx-live-banner.png` (1920x120) shows everything at once without animation. Add it in OBS as an Image source. Use either the PNG or the animated banner, not both.
