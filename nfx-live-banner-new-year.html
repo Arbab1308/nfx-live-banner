@@ -23,7 +23,7 @@ const DISCLAIMER = [
   'NitishFx is not a SEBI-registered investment advisor and does not accept any investment',
   'Trading involves risk',
 ];
-const DISCLAIMER_SPEED = 120; // pixels per second; multiples of 60 look smoothest
+const DISCLAIMER_SPEED = 30; // pixels per second; 30, 60 or 120 look smoothest
 /* =========================================================================== */
 </script>
 <style>
@@ -55,7 +55,8 @@ body{overflow:hidden;background:transparent;font-family:Figtree,sans-serif;font-
 #dis{position:absolute;left:0;top:0;width:100vw;height:6.111rem;overflow:hidden;background:#35101a;color:#fbfaf7;display:flex;font-weight:500}
 #disPlate{position:relative;z-index:1;flex:none;height:100%;padding:0 4.722rem 0 3.333rem;font-size:3.333rem;line-height:6.111rem;font-weight:600;color:#6b1f2e;white-space:nowrap}
 #disPlate:before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:-5.556rem;right:1.111rem;background:#fbfaf7;border-right:0.833rem solid #c97a88;transform:skewX(-20deg)}
-#track{display:flex;flex:none;will-change:transform}
+#track{display:flex;flex:none;will-change:transform;backface-visibility:hidden}
+#dis:after{content:"";position:absolute;right:0;top:0;bottom:0;width:18rem;background:linear-gradient(90deg,rgba(53,16,26,0),#35101a)}
 .set{display:flex;flex:none}
 .set span{display:flex;align-items:center;font-size:3.333rem;line-height:6.111rem;white-space:nowrap}
 .set span:after{content:"";width:0.833rem;height:2.500rem;margin:0 4.167rem;background:#c97a88;transform:skewX(-20deg)}
@@ -95,10 +96,8 @@ body{overflow:hidden;background:transparent;font-family:Figtree,sans-serif;font-
 .fw svg{position:absolute;overflow:visible;fill:none;stroke-linecap:round;will-change:transform,opacity}
 #edge{position:absolute;left:0;right:0;top:0;height:.4rem;background:#c97a88}
 .code{gap:1rem}
-.tile{width:7.8rem;height:9rem;border-radius:1.3rem;overflow:hidden;background:#fbfaf7;color:#6b1f2e;will-change:transform}
+.tile{width:7.8rem;height:9rem;line-height:9rem;text-align:center;font-family:InterX,Figtree,sans-serif;font-weight:400;font-size:7rem;border-radius:1.3rem;overflow:hidden;background:#fbfaf7;color:#6b1f2e;will-change:transform}
 .tile.alt{background:#8f2f42;color:#fbfaf7}
-.reel{will-change:transform}
-.reel span{display:block;height:9rem;line-height:9rem;text-align:center;font-family:InterX,Figtree,sans-serif;font-weight:400;font-size:7rem}
 #hat{position:absolute;left:.3rem;bottom:8.4rem;width:7.2rem;height:7.9rem;transform:rotate(-14deg)}
 /* Clear of the top edge */
 .scene.a>div:not(.code):not(.bg){top:.45rem}
@@ -177,19 +176,14 @@ wipe($('wa'), $('ra'), 34.4);
 // Small line: link first, then where to tap it
 play($('xmSub'), [[.12, 'translateY(4.9rem)', OUT], [1.22, 'translateY(0rem)'], [5.6, 'translateY(0rem)', SWAP], [6.6, 'translateY(-4.8rem)']]);
 
-// Partner code: all tiles count down 3 2 1 together, then land on their letter one after another
+// Partner code: the tiles rise in one after another, then hop in a wave now and then
 function codeScene(code) {
   [...code].forEach((ch, i) => {
-    const o = document.createElement('div'), reel = document.createElement('div');
-    o.className = 'tile' + (i % 2 ? ' alt' : ''); reel.className = 'reel';
-    [3, 2, 1, ch].forEach(c => { const s = document.createElement('span'); s.textContent = c; reel.append(s); });
-    o.append(reel); $('code').append(o);
-    const y = k => `translateY(${-9 * k}rem)`, roll = [];
-    for (let k = 0; k < 3; k++) { const t = 1.05 + k * .7 + (k === 2 ? i * .13 : 0); roll.push([t, y(k), SWAP], [t + (k === 2 ? .55 : .35), y(k + 1)]); }
-    play(reel, roll);
-    const at = (h, z) => `translateY(${h}rem) scale(${z})`, land = 2.85 + i * .13;
+    const o = document.createElement('div');
+    o.className = 'tile' + (i % 2 ? ' alt' : ''); o.textContent = ch; $('code').append(o);
+    const at = (h, z) => `translateY(${h}rem) scale(${z})`, d = i * .13;
     const hop = t => [[t, at(0, 1), 'ease-out'], [t + .28, at(-.7, 1.05), EASE], [t + .8, at(0, 1)]];
-    play(o, [[.05 + i * .05, at(13, 1), OUT], [.75 + i * .05, at(0, 1)], ...hop(land), ...hop(6 + i * .13), ...hop(9 + i * .13)]);
+    play(o, [[.1 + d, at(13, 1), OUT], [1.2 + d, at(0, 1)], ...[3, 6, 9].flatMap(t => hop(t + d))]);
   });
 }
 codeScene(BANNER.xmCode);
@@ -241,7 +235,8 @@ document.querySelectorAll('.fw').forEach(f => SHOW[f.parentElement.classList.con
   play(f.lastChild, [[t, s(.05, 0)], [t + .06, s(.08, 1), OUT], [t + 1.2, s(1, .95), 'ease-in'], [t + 2.2, s(1.05, 0, .7)]], 6);
 }));
 
-// Disclaimer: one set of messages repeated, sliding left by exactly one set
+// Disclaimer: one set of messages repeated, sliding left by exactly one set.
+// The quarter pixel keeps the text equally sharp on every frame at 30 px/s, so it does not shimmer.
 function disclaimer() {
   const track = $('track'), rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
   const px = el => Math.ceil(el.getBoundingClientRect().width) / rem;   // whole pixels so the loop joins exactly
@@ -255,7 +250,7 @@ function disclaimer() {
   if (!width) return;
   for (let filled = 0; filled < 267; filled += width) add();
   [...track.children].forEach(set => { set.style.width = width + 'rem'; });
-  play(track, [[0, 'translateX(0rem)'], [width * 7.2 / DISCLAIMER_SPEED, `translateX(-${width}rem)`]], width * 7.2 / DISCLAIMER_SPEED);
+  play(track, [[0, 'translateX(-.25px)'], [width * 7.2 / DISCLAIMER_SPEED, `translateX(calc(-${width}rem - .25px))`]], width * 7.2 / DISCLAIMER_SPEED);
 }
 
 // Start only when fonts and logos are decoded and painted, so the first second does not stutter
