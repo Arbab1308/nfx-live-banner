@@ -53,15 +53,13 @@ body{overflow:hidden;background:transparent;font-family:Figtree,sans-serif;font-
 .subs>div{will-change:transform}.subs span{display:block}
 .label{font-size:4.8rem;line-height:5.1rem;letter-spacing:-.02em;text-align:right;margin-right:2.4rem}
 .code{flex:none}
-.label{margin-right:5.4rem}
-.code{position:relative;width:52rem;height:12rem;margin-right:-5rem;flex:none}
-.slab{position:absolute;top:0;bottom:0;left:-1rem;width:70rem;overflow:hidden;background:#fbfaf7;border-left:.8rem solid #c97a88;will-change:transform}
-.flat{position:absolute;inset:0;transform:skewX(20deg)}
-.half{position:absolute;inset:0;will-change:transform}
-.half span{position:absolute;inset:0;padding-left:4.6rem;font-size:13.6rem;line-height:12rem;letter-spacing:-.01em;color:#6b1f2e;white-space:nowrap}
-.half span>em{display:inline-block;font-style:normal;transform:skewX(-10deg)}
-.up span{clip-path:polygon(0 0,100% 0,100% 3.6rem,0 7.7rem)}
-.lo span{clip-path:polygon(0 8.1rem,100% 4rem,100% 100%,0 100%)}
+.code{display:flex;gap:1.5rem;height:12rem;align-items:center}
+.cndl{position:relative;width:7.8rem;height:12rem;will-change:transform}
+.wick{position:absolute;left:3.6rem;top:0;bottom:0;width:.6rem;border-radius:.3rem;background:#c97a88;will-change:transform}
+.body{position:absolute;left:0;right:0;top:2.6rem;height:6.8rem;overflow:hidden;border-radius:.7rem}
+.fill{position:absolute;inset:0;border-radius:.7rem;background:#fbfaf7;will-change:transform}
+.body i{position:relative;display:block;font-style:normal;text-align:center;font-size:6.6rem;line-height:6.8rem;color:#6b1f2e;will-change:transform}
+.down .fill{background:#c97a88}.down i{color:#35101a}
 #dis{position:absolute;left:0;top:0;width:100vw;height:6.111rem;overflow:hidden;background:#35101a;color:#fbfaf7;display:flex;font-weight:500}
 #disPlate{position:relative;z-index:1;flex:none;height:100%;padding:0 4.722rem 0 3.333rem;font-size:3.333rem;line-height:6.111rem;font-weight:600;color:#6b1f2e;white-space:nowrap}
 #disPlate:before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:-5.556rem;right:1.111rem;background:#fbfaf7;border-right:0.833rem solid #c97a88;transform:skewX(-20deg)}
@@ -81,6 +79,14 @@ body{overflow:hidden;background:transparent;font-family:Figtree,sans-serif;font-
 .candles{position:absolute;left:0;top:0;height:12rem;width:384rem;opacity:.2;will-change:transform}
 #plate{position:absolute;left:-4rem;top:0;bottom:0;width:27.5rem;transform:skewX(-20deg);background:var(--ivory);border-right:.8rem solid var(--rose)}
 #mark{position:absolute;left:2.6rem;top:1.75rem;height:8.5rem}
+/* VIP highlight and call to action */
+.vip{position:relative;height:12rem;align-items:center;font-size:8.6rem;line-height:11rem;color:#fbfaf7;margin:0 5rem 0 -7rem;padding:0 4.6rem 0 7rem;flex:none}
+.vipbg{position:absolute;inset:0;overflow:hidden;background:#6b1f2e;border-right:.8rem solid #c97a88;transform:skewX(-20deg)}
+.vip .m{position:relative}
+.shine{position:absolute;top:0;bottom:0;left:0;width:16rem;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);will-change:transform}
+#cta{will-change:transform}
+.tg{height:10.4rem;padding:0 3.6rem 0 3rem;gap:2.4rem}.tg svg{width:5.8rem;height:5.8rem}
+.tg .big{display:block;font-size:5.7rem;line-height:5.8rem}.tg .sub{display:block;font-size:3.5rem;line-height:3.9rem}
 </style>
 </head>
 <body>
@@ -96,11 +102,11 @@ body{overflow:hidden;background:transparent;font-family:Figtree,sans-serif;font-
 
   <div class="ribbon" id="rc"></div>
   <div class="wipe c" id="wc"><div class="hold"><div class="scene c"><svg class="candles" viewBox="0 0 3840 120" fill="#c97a88" stroke="#c97a88" stroke-width="2"></svg>
-    <div class="vip"><span class="m"><span data-rise="12.2">NFX</span></span><span class="m"><i data-rise="12.32" style="padding-right:.6rem">VIP 2.0</i></span></div>
+    <div class="vip"><div class="vipbg"><div class="shine" id="shine"></div></div><span class="m"><span data-rise="12.2">NFX</span></span><span class="m"><i data-rise="12.32" style="padding-right:.6rem">VIP 2.0</i></span></div>
     <div class="roller"><div id="roll"></div></div>
-    <div class="m push"><div class="tg" data-rise="12.55">
+    <div class="m push" id="cta"><div class="tg" data-rise="12.55">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M1.8 11.2 22 3.2 18.7 20.6 12.3 16 9 19.4 8.4 13.6 17.4 6.4 6.2 12.8Z"/></svg>
-      <div><span class="sub">Join on Telegram</span><span class="big" id="tg" style="display:block"></span></div>
+      <div><span class="big">Join VIP now</span><span class="sub" id="tg"></span></div>
     </div></div>
   </div></div></div>
 
@@ -145,19 +151,27 @@ wipe($('wa'), $('ra'), 34.4);
 // Small line: link first, then where to tap it
 play($('xmSub'), [[.12, 'translateY(4.9rem)', OUT], [1.22, 'translateY(0rem)'], [5.6, 'translateY(0rem)', SWAP], [6.6, 'translateY(-4.8rem)']]);
 
-// Partner code: one huge word cut on the logo's diagonal. The two halves slide along the cut and lock together.
+// Partner code: each letter is a candle. Wick shoots up, body fills, then the row keeps ticking like a live price.
 function codeScene(code) {
-  $('code').innerHTML = '<div class="slab"><div class="flat"><div class="half up"><span><em></em></span></div><div class="half lo"><span><em></em></span></div></div></div>';
-  document.querySelectorAll('.half em').forEach(e => { e.textContent = code; });
-  play(document.querySelector('.slab'), [[0, 'translateX(74rem) skewX(-20deg)', OUT], [1.5, 'translateX(0rem) skewX(-20deg)']]);
-  // the cut climbs 4.1rem over 70rem, so moving along it is x : -0.0586x
-  const at = x => `translate(${x}rem,${(-x * 4.1 / 70).toFixed(3)}rem)`;
-  [['.up', 1], ['.lo', -1]].forEach(([half, s]) => play(document.querySelector(half), [
-    [.25, at(60 * s), OUT], [2, at(0), EASE],
-    [4.6, at(0), EASE], [5.3, at(2.2 * s), EASE], [6.3, at(0), EASE],
-    [8.6, at(0), EASE], [9.3, at(-2.2 * s), EASE], [10.3, at(0)]]));
+  [...code].forEach((ch, i) => {
+    const c = document.createElement('div'), down = i % 5 === 2, n = code.length - 1 || 1;
+    c.className = 'cndl' + (down ? ' down' : '');
+    c.innerHTML = '<div class="wick"></div><div class="body"><div class="fill"></div><i></i></div>';
+    c.querySelector('i').textContent = ch; $('code').append(c);
+    const rest = 1.3 - 2.6 * i / n + (down ? .7 : 0), t = .1 + i * .13, y = v => `translateY(${v.toFixed(2)}rem)`;
+    play(c.children[0], [[t, 'scaleY(0)', OUT], [t + 1, 'scaleY(1)']]);
+    play(c.querySelector('.fill'), [[t + .2, 'translateY(102%)', OUT], [t + 1.3, 'translateY(0%)']]);
+    play(c.querySelector('i'), [[t + .35, 'translateY(102%)', OUT], [t + 1.45, 'translateY(0%)']]);
+    const beat = [[0, y(rest)], [1.9 + i * .12, y(rest), EASE]];
+    [-.55, .35, -.4, .5, 0].forEach((d, k) => beat.push([1.9 + i * .12 + (k + 1) * 1.8, y(rest + d * (i % 2 ? -1 : 1)), EASE]));
+    play(c, beat);
+  });
 }
 codeScene(BANNER.xmCode);
+
+// VIP 2.0: light sweeps over the title, the button breathes
+play($('shine'), [14, 19.5, 25, 30.5].flatMap(t => [[t, 'translateX(-18rem)', EASE], [t + 1.8, 'translateX(80rem)'], [t + 1.801, 'translateX(-18rem)']]));
+play($('cta'), [[14, 'scale(1)', EASE], ...Array.from({ length: 10 }, (_, i) => [[14.9 + i * 2, 'scale(.955)', EASE], [15.8 + i * 2, 'scale(1)', EASE]]).flat()]);
 
 // VIP 2.0: points roll one at a time and share the scene equally
 const lines = [...BANNER.vipPoints, ...BANNER.vipPoints];   // the list plays twice per scene

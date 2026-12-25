@@ -10,3 +10,6 @@
 To change the link, code, VIP lines or disclaimer, edit the `EDIT HERE` lines at the top of the file, then refresh the source in OBS.
 
 `nfx-live-banner.png` is a static 1920x120 version of the bottom strip. Use it as an Image source instead of the overlay, not with it.
+
+## Christmas version
+`nfx-live-banner-christmas.html` has the same content and OBS settings with a Christmas design. Show only one of the two at a time.
